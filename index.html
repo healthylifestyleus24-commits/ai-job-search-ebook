@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Job Search System: Get More Interviews in 30 Days | SM Anik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  :root{
+    --navy:#0a0e27; --navy2:#10163a; --blue:#2563eb; --cyan:#06b6d4; --purple:#7c3aed; --magenta:#d946ef; --off:#f7f8fc;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif; background:#e7e9f2; color:#1a1b2e; -webkit-font-smoothing:antialiased;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:#e7e9f2;}
+  ::-webkit-scrollbar-thumb{background:#9aa3c4;border-radius:10px;}
+
+  .page{
+    width:210mm; max-width:100%; min-height:297mm;
+    margin:0 auto 36px auto; background:#fff; position:relative;
+    display:flex; flex-direction:column;
+    box-shadow:0 25px 60px -15px rgba(10,14,39,.35);
+    overflow:hidden;
+  }
+  .page.dark{ background:linear-gradient(160deg,#0a0e27 0%,#121a44 55%,#1a1050 100%); color:#eef0fb; }
+  .page-pad{ padding:16mm 15mm; display:flex; flex-direction:column; flex:1; position:relative; z-index:2;}
+  .page-footer{ margin-top:auto; padding-top:10px; border-top:1px solid rgba(0,0,0,.08); display:flex; justify-content:space-between; align-items:center; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.55; }
+  .page.dark .page-footer{ border-top:1px solid rgba(255,255,255,.15); }
+  .chapnum{ font-size:82px; font-weight:900; line-height:1; background:linear-gradient(135deg,var(--blue),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-text{ background:linear-gradient(135deg,var(--blue),var(--purple),var(--magenta)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card{ border-radius:18px; box-shadow:0 8px 24px -8px rgba(20,30,80,.15); }
+  .glass{ background:rgba(255,255,255,.08); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.15); }
+  .promptbox{ background:#0d1230; color:#dbe4ff; border-radius:14px; padding:16px 18px; font-size:12px; line-height:1.65; border:1px solid rgba(255,255,255,.08);}
+  .promptbox .lbl{ color:#5ee6ff; font-weight:700; letter-spacing:.08em; font-size:10.5px; }
+  .tag{ display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:600; }
+  .check-item{ display:flex; align-items:flex-start; gap:8px; font-size:12.5px; padding:4px 0; }
+  .check-item .box{ width:15px; height:15px; border-radius:4px; border:2px solid #7c3aed; flex-shrink:0; margin-top:2px; }
+
+  /* NAV */
+  #topnav{ position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(10,14,39,.92); backdrop-filter:blur(10px); color:#fff; }
+  #progressbar{ height:3px; background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple),var(--magenta)); width:0%; transition:width .1s linear; }
+  .navbtn{ display:flex; align-items:center; justify-content:center; width:34px;height:34px;border-radius:10px; background:rgba(255,255,255,.08); transition:.2s; }
+  .navbtn:hover{ background:rgba(255,255,255,.2); }
+  #tocpanel{ position:fixed; top:52px; right:16px; width:300px; max-height:75vh; overflow-y:auto; background:#0f1535; color:#fff; border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.5); z-index:60; padding:14px; display:none; border:1px solid rgba(255,255,255,.1);}
+  #tocpanel a{ display:block; padding:8px 10px; border-radius:8px; font-size:12.5px; color:#c9d0f5; }
+  #tocpanel a:hover{ background:rgba(255,255,255,.08); color:#fff; }
+  #backToTop{ position:fixed; bottom:22px; right:22px; z-index:50; width:46px;height:46px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; display:none; align-items:center; justify-content:center; box-shadow:0 10px 25px rgba(37,99,235,.5); }
+
+  @media print{
+    body{background:#fff !important;}
+    .no-print{ display:none !important; }
+    #book{ padding-top:0 !important; }
+    .page{ width:210mm; height:297mm; min-height:297mm; margin:0; box-shadow:none; page-break-after:always; break-after:page; }
+    .page:last-child{ page-break-after:auto; }
+    .page-pad{ padding:14mm 14mm; }
+    @page{ size:A4; margin:0; }
+  }
+  @media (max-width:850px){
+    .page{ min-height:auto; }
+    .page-pad{ padding:9mm 7mm; }
+    .chapnum{ font-size:56px; }
+  }
+</style>
+</head>
+<body class="pb-10">
+
+<!-- Global SVG gradient defs (reused across illustrations) -->
+<svg width="0" height="0" class="absolute">
+<defs>
+  <linearGradient id="gBlueCyan" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/>
+  </linearGradient>
+  <linearGradient id="gPurpleMag" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#d946ef"/>
+  </linearGradient>
+  <linearGradient id="gNavyPurple" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0a0e27"/><stop offset="100%" stop-color="#5b21b6"/>
+  </linearGradient>
+  <linearGradient id="gCyanPurple" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f472b6"/>
+  </linearGradient>
+  <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.55"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gGlowCyan" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.5"/><stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+</svg>
+
+<!-- TOP NAVIGATION -->
+<header id="topnav" class="no-print">
+  <div class="flex items-center justify-between px-4 md:px-6 py-2.5">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-black text-xs">AI</div>
+      <span class="hidden sm:block font-bold text-sm tracking-tight">AI Job Search System</span>
+    </div>
+    <div class="flex items-center gap-2 md:gap-3">
+      <button id="prevBtn" class="navbtn" title="Previous (←)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="mono text-xs bg-white/10 px-3 py-1.5 rounded-lg" id="pageCounter">PAGE 01 / 28</div>
+      <button id="nextBtn" class="navbtn" title="Next (→)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <button id="tocBtn" class="navbtn" title="Contents">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <button id="printBtn" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 text-xs font-semibold">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+        Print / PDF
+      </button>
+    </div>
+  </div>
+  <div id="progressbar"></div>
+</header>
+
+<div id="tocpanel" class="no-print">
+  <div class="font-bold text-sm mb-2 px-2 pt-1">Table of Contents</div>
+  <a href="#page-1">Cover</a>
+  <a href="#page-2">Contents</a>
+  <a href="#page-3">How to Use This Book</a>
+  <a href="#page-4">Ch.1 — The New AI-Powered Job Search</a>
+  <a href="#page-6">Ch.2 — Define Your Ideal Job</a>
+  <a href="#page-8">Ch.3 — Build an ATS-Friendly Resume</a>
+  <a href="#page-10">Ch.4 — Job Description Analysis</a>
+  <a href="#page-12">Ch.5 — Cover Letters with AI</a>
+  <a href="#page-14">Ch.6 — Optimize Your LinkedIn Profile</a>
+  <a href="#page-16">Ch.7 — Application Tracker System</a>
+  <a href="#page-18">Ch.8 — AI Interview Preparation</a>
+  <a href="#page-20">Ch.9 — AI Mock Interview System</a>
+  <a href="#page-22">Ch.10 — The 30-Day Job Search Plan</a>
+  <a href="#page-28">Final Page</a>
+</div>
+
+<main id="book" class="pt-16 md:pt-14 px-2 md:px-4">
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<section class="page dark" id="page-1">
+  <div class="absolute inset-0" style="background:radial-gradient(circle at 20% 15%, rgba(124,58,237,.45), transparent 45%), radial-gradient(circle at 85% 80%, rgba(6,182,212,.4), transparent 45%);"></div>
+  <div class="page-pad items-center justify-between text-center">
+    <div class="w-full flex justify-between items-center text-[10px] tracking-[0.3em] text-cyan-300/80 mono">
+      <span>PREMIUM CAREER SYSTEM</span><span>2026 EDITION</span>
+    </div>
+
+    <svg viewBox="0 0 600 380" class="w-full max-w-lg mx-auto my-2">
+      <circle cx="300" cy="190" r="170" fill="url(#gGlow)"/>
+      <circle cx="150" cy="90" r="90" fill="url(#gGlowCyan)"/>
+      <!-- floating orbit ring -->
+      <ellipse cx="300" cy="190" rx="230" ry="90" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+      <!-- desk -->
+      <rect x="120" y="280" width="360" height="10" rx="4" fill="url(#gBlueCyan)" opacity="0.85"/>
+      <!-- laptop -->
+      <rect x="230" y="215" width="140" height="70" rx="8" fill="#0f1535" stroke="url(#gBlueCyan)" stroke-width="2.5"/>
+      <rect x="240" y="223" width="120" height="50" rx="3" fill="#0a0e27"/>
+      <path d="M245 260 L275 240 L300 255 L330 230 L355 250" stroke="url(#gCyanPurple)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="222" y="283" width="156" height="8" rx="3" fill="#1c254f"/>
+      <!-- person -->
+      <circle cx="300" cy="150" r="28" fill="#f4c9a0"/>
+      <path d="M270 220 Q300 170 330 220 L330 240 L270 240 Z" fill="url(#gPurpleMag)"/>
+      <!-- AI orb above head -->
+      <circle cx="300" cy="90" r="26" fill="url(#gCyanPurple)" opacity="0.9"/>
+      <circle cx="300" cy="90" r="10" fill="#fff" opacity="0.9"/>
+      <path d="M300 116 L300 150" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 4"/>
+      <!-- floating cards: resume -->
+      <g transform="translate(70,150)">
+        <rect width="72" height="92" rx="8" fill="#fff" opacity="0.95"/>
+        <rect x="10" y="12" width="30" height="6" rx="3" fill="#2563eb"/>
+        <rect x="10" y="26" width="52" height="4" rx="2" fill="#c7cbe0"/>
+        <rect x="10" y="35" width="52" height="4" rx="2" fill="#c7cbe0"/>
+        <rect x="10" y="44" width="40" height="4" rx="2" fill="#c7cbe0"/>
+        <rect x="10" y="60" width="52" height="4" rx="2" fill="#06b6d4"/>
+        <rect x="10" y="69" width="30" height="4" rx="2" fill="#c7cbe0"/>
+      </g>
+      <!-- floating card: chat/linkedin -->
+      <g transform="translate(455,130)">
+        <rect width="80" height="60" rx="10" fill="#fff" opacity="0.95"/>
+        <circle cx="18" cy="18" r="8" fill="url(#gPurpleMag)"/>
+        <rect x="32" y="14" width="36" height="5" rx="2.5" fill="#8b8fb5"/>
+        <rect x="32" y="23" width="24" height="4" rx="2" fill="#c7cbe0"/>
+        <rect x="10" y="38" width="60" height="4" rx="2" fill="#c7cbe0"/>
+        <rect x="10" y="46" width="44" height="4" rx="2" fill="#c7cbe0"/>
+      </g>
+      <!-- growth chart card -->
+      <g transform="translate(440,235)">
+        <rect width="86" height="62" rx="10" fill="#fff" opacity="0.95"/>
+        <polyline points="10,45 26,30 42,38 58,18 74,10" stroke="#06b6d4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="10" r="3.5" fill="#7c3aed"/>
+      </g>
+      <!-- network nodes card -->
+      <g transform="translate(55,255)">
+        <rect width="80" height="58" rx="10" fill="#fff" opacity="0.95"/>
+        <circle cx="20" cy="29" r="6" fill="#2563eb"/>
+        <circle cx="45" cy="16" r="6" fill="#06b6d4"/>
+        <circle cx="45" cy="42" r="6" fill="#d946ef"/>
+        <circle cx="65" cy="29" r="6" fill="#7c3aed"/>
+        <path d="M20 29 L45 16 M20 29 L45 42 M45 16 L65 29 M45 42 L65 29" stroke="#c7cbe0" stroke-width="2"/>
+      </g>
+      <!-- sparkles -->
+      <g fill="#5ee6ff" opacity="0.85">
+        <circle cx="180" cy="60" r="2.5"/><circle cx="420" cy="70" r="2"/><circle cx="500" cy="200" r="2.5"/><circle cx="100" cy="220" r="2"/>
+      </g>
+    </svg>
+
+    <div>
+      <p class="mono text-cyan-300 text-xs tracking-[0.4em] mb-4">AI JOB SEARCH SYSTEM</p>
+      <h1 class="text-[42px] md:text-5xl font-black leading-[1.05] mb-2">GET MORE<br><span class="grad-text">INTERVIEWS</span></h1>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-white/95 tracking-tight mb-5">IN 30 DAYS</h2>
+      <p class="text-xs md:text-sm text-slate-300 tracking-wide">AI Resume &nbsp;•&nbsp; LinkedIn &nbsp;•&nbsp; Job Applications &nbsp;•&nbsp; Interview Prep</p>
+    </div>
+
+    <div class="w-full flex items-center justify-between pt-4 border-t border-white/15">
+      <div class="text-left">
+        <p class="text-[10px] uppercase tracking-[0.25em] text-slate-400">Author</p>
+        <p class="font-bold text-lg">SM Anik</p>
+      </div>
+      <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-400 flex items-center justify-center font-black text-sm">SA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 — CONTENTS ================= -->
+<section class="page" id="page-2">
+  <div class="page-pad">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-2">INDEX</p>
+        <h1 class="text-4xl font-black tracking-tight">CONTENTS</h1>
+      </div>
+      <svg viewBox="0 0 120 90" class="w-28 h-20">
+        <path d="M10 80 L30 55 L48 65 L70 30 L110 12" stroke="url(#gBlueCyan)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="110" cy="12" r="6" fill="url(#gPurpleMag)"/>
+        <circle cx="70" cy="30" r="4" fill="#2563eb"/>
+        <circle cx="48" cy="65" r="4" fill="#2563eb"/>
+        <circle cx="30" cy="55" r="4" fill="#2563eb"/>
+      </svg>
+    </div>
+
+    <div class="grid grid-cols-1 gap-2.5 flex-1">
+      <!-- helper rows -->
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">01</span>
+        <div class="flex-1"><p class="font-bold text-sm">The New AI-Powered Job Search</p><p class="text-xs text-slate-500">Command center & modern workflow</p></div>
+        <span class="mono text-xs text-slate-400">04–05</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">02</span>
+        <div class="flex-1"><p class="font-bold text-sm">Define Your Ideal Job</p><p class="text-xs text-slate-500">Targeting & keyword bank</p></div>
+        <span class="mono text-xs text-slate-400">06–07</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">03</span>
+        <div class="flex-1"><p class="font-bold text-sm">Build an ATS-Friendly Resume</p><p class="text-xs text-slate-500">Formatting & AI resume workflow</p></div>
+        <span class="mono text-xs text-slate-400">08–09</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">04</span>
+        <div class="flex-1"><p class="font-bold text-sm">Job Description Analysis</p><p class="text-xs text-slate-500">Decode requirements & apply smart</p></div>
+        <span class="mono text-xs text-slate-400">10–11</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">05</span>
+        <div class="flex-1"><p class="font-bold text-sm">Cover Letters &amp; Personalization</p><p class="text-xs text-slate-500">Human, authentic AI writing</p></div>
+        <span class="mono text-xs text-slate-400">12–13</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">06</span>
+        <div class="flex-1"><p class="font-bold text-sm">Optimize Your LinkedIn Profile</p><p class="text-xs text-slate-500">Positioning & recruiter discovery</p></div>
+        <span class="mono text-xs text-slate-400">14–15</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">07</span>
+        <div class="flex-1"><p class="font-bold text-sm">Application Tracker System</p><p class="text-xs text-slate-500">Tracking & the priority pyramid</p></div>
+        <span class="mono text-xs text-slate-400">16–17</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">08</span>
+        <div class="flex-1"><p class="font-bold text-sm">AI Interview Preparation</p><p class="text-xs text-slate-500">STAR story bank & research</p></div>
+        <span class="mono text-xs text-slate-400">18–19</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">09</span>
+        <div class="flex-1"><p class="font-bold text-sm">AI Mock Interview System</p><p class="text-xs text-slate-500">Practice loop & follow-up scripts</p></div>
+        <span class="mono text-xs text-slate-400">20–21</span>
+      </div>
+      <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <span class="chapnum text-3xl w-14 text-center">10</span>
+        <div class="flex-1"><p class="font-bold text-sm">The Complete 30-Day Plan</p><p class="text-xs text-slate-500">Roadmap, prompts, checklists &amp; close</p></div>
+        <span class="mono text-xs text-slate-400">22–28</span>
+      </div>
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 02 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 3 — HOW TO USE THIS BOOK ================= -->
+<section class="page" id="page-3">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-2">GETTING STARTED</p>
+    <h1 class="text-3xl font-black tracking-tight mb-6">HOW TO USE THIS BOOK</h1>
+
+    <div class="grid grid-cols-2 gap-5 mb-6">
+      <div class="p-4 rounded-xl border border-slate-100 bg-slate-50">
+        <p class="font-bold text-sm mb-1.5 text-blue-700">Who This Book Is For</p>
+        <p class="text-xs text-slate-600 leading-relaxed">Job seekers, career changers, recent graduates, and professionals who want a structured, repeatable system for finding roles faster — using AI as a support tool rather than a shortcut.</p>
+      </div>
+      <div class="p-4 rounded-xl border border-slate-100 bg-slate-50">
+        <p class="font-bold text-sm mb-1.5 text-purple-700">What You Will Learn</p>
+        <p class="text-xs text-slate-600 leading-relaxed">How to build ATS-friendly resumes, analyze job descriptions, personalize applications, optimize LinkedIn, prepare for interviews with AI, and manage a 30-day job search sprint from start to finish.</p>
+      </div>
+      <div class="p-4 rounded-xl border border-slate-100 bg-slate-50">
+        <p class="font-bold text-sm mb-1.5 text-cyan-700">Recommended Workflow</p>
+        <p class="text-xs text-slate-600 leading-relaxed">Read each chapter in order once, then keep this book open as a working reference. Complete the worksheets. Use the AI prompts as starting points, not final answers.</p>
+      </div>
+      <div class="p-4 rounded-xl border border-slate-100 bg-slate-50">
+        <p class="font-bold text-sm mb-1.5 text-fuchsia-700">Using AI Responsibly</p>
+        <p class="text-xs text-slate-600 leading-relaxed">AI drafts, suggests, and accelerates — you verify, personalize, and decide. Every AI output in this book should be fact-checked before you send it to an employer.</p>
+      </div>
+    </div>
+
+    <p class="text-sm text-slate-700 leading-relaxed mb-6">Personalization matters because hiring managers and applicant tracking systems can both detect generic, copy-paste applications. This book will repeatedly show you how to combine AI speed with human accuracy — that combination is what actually increases your interview opportunities.</p>
+
+    <p class="font-bold text-sm mb-3">The 30-Day System at a Glance</p>
+    <svg viewBox="0 0 800 130" class="w-full h-auto">
+      <line x1="40" y1="65" x2="760" y2="65" stroke="#dbe0f5" stroke-width="4"/>
+      <line x1="40" y1="65" x2="760" y2="65" stroke="url(#gCyanPurple)" stroke-width="4" stroke-dasharray="720" stroke-dashoffset="0"/>
+      <!-- 6 nodes -->
+      <g font-size="10" font-family="Inter" text-anchor="middle">
+        <g transform="translate(80,65)"><circle r="20" fill="url(#gBlueCyan)"/><text y="4" fill="#fff" font-weight="700">1-3</text><text y="40" fill="#334">Positioning</text></g>
+        <g transform="translate(230,65)"><circle r="20" fill="url(#gBlueCyan)"/><text y="4" fill="#fff" font-weight="700">4-7</text><text y="40" fill="#334">Resume/LinkedIn</text></g>
+        <g transform="translate(380,65)"><circle r="20" fill="url(#gCyanPurple)"/><text y="4" fill="#fff" font-weight="700">8-14</text><text y="40" fill="#334">Applications</text></g>
+        <g transform="translate(530,65)"><circle r="20" fill="url(#gPurpleMag)"/><text y="4" fill="#fff" font-weight="700">15-21</text><text y="40" fill="#334">Networking</text></g>
+        <g transform="translate(650,65)"><circle r="20" fill="url(#gPurpleMag)"/><text y="4" fill="#fff" font-weight="700">22-26</text><text y="40" fill="#334">Interviews</text></g>
+        <g transform="translate(730,65)"><circle r="18" fill="url(#gGold)"/><text y="4" fill="#fff" font-weight="700" font-size="9">27-30</text><text y="38" fill="#334" font-size="9">Follow-up</text></g>
+      </g>
+    </svg>
+
+    <div class="mt-auto p-4 rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-100 text-xs text-slate-600">
+      <span class="font-bold text-blue-700">Note:</span> This system is designed to increase your chances, improve application quality, and help you build a more efficient job search. It does not guarantee interviews or job offers.
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 03 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 4 — CHAPTER 1 / THE NEW AI-POWERED JOB SEARCH ================= -->
+<section class="page" id="page-4">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">01</span>
+      <div><p class="mono text-xs text-blue-600 tracking-[0.3em]">CHAPTER ONE</p><h1 class="text-2xl font-black tracking-tight">THE NEW AI-POWERED JOB SEARCH</h1></div>
+    </div>
+
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">The traditional job search relied on applying to as many postings as possible and hoping something landed. That approach is increasingly inefficient. Applicant Tracking Systems filter resumes before a human ever sees them, job boards are flooded with applicants, and generic applications rarely stand out.</p>
+
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <div class="p-3 rounded-xl bg-red-50 border border-red-100">
+        <p class="font-bold text-xs text-red-600 mb-1.5">Why Mass Applications Fail</p>
+        <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
+          <li>Same resume sent to every job</li>
+          <li>No keyword alignment with ATS</li>
+          <li>Generic, forgettable cover letters</li>
+          <li>No tracking or follow-up system</li>
+        </ul>
+      </div>
+      <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+        <p class="font-bold text-xs text-emerald-600 mb-1.5">The Role of AI</p>
+        <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
+          <li>Speeds up research and drafting</li>
+          <li>Surfaces missing keywords fast</li>
+          <li>Helps structure practice and prep</li>
+          <li>Still requires human judgment</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">Old Job Search → AI-Powered Job Search</p>
+    <svg viewBox="0 0 800 150" class="w-full h-auto mb-4">
+      <rect x="10" y="20" width="330" height="110" rx="14" fill="#fef2f2" stroke="#fecaca"/>
+      <text x="30" y="45" font-weight="700" font-size="12" fill="#dc2626">OLD JOB SEARCH</text>
+      <text x="30" y="65" font-size="10.5" fill="#7f1d1d">• One generic resume for all jobs</text>
+      <text x="30" y="82" font-size="10.5" fill="#7f1d1d">• Apply and wait, no tracking</text>
+      <text x="30" y="99" font-size="10.5" fill="#7f1d1d">• No keyword strategy</text>
+      <text x="30" y="116" font-size="10.5" fill="#7f1d1d">• Little interview preparation</text>
+
+      <g transform="translate(355,55)">
+        <path d="M0 20 L70 20" stroke="url(#gCyanPurple)" stroke-width="4"/>
+        <path d="M60 8 L80 20 L60 32" fill="none" stroke="url(#gCyanPurple)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <rect x="460" y="20" width="330" height="110" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="480" y="45" font-weight="700" font-size="12" fill="#2563eb">AI-POWERED JOB SEARCH</text>
+      <text x="480" y="65" font-size="10.5" fill="#1e3a8a">• Resume tailored per job description</text>
+      <text x="480" y="82" font-size="10.5" fill="#1e3a8a">• Full tracker with follow-up dates</text>
+      <text x="480" y="99" font-size="10.5" fill="#1e3a8a">• Keyword bank matched to ATS</text>
+      <text x="480" y="116" font-size="10.5" fill="#1e3a8a">• AI mock interviews before real ones</text>
+    </svg>
+
+    <p class="text-sm text-slate-700 leading-relaxed mb-2"><span class="font-bold">Human judgment vs. AI assistance:</span> AI can draft, summarize, and suggest — but only you can verify accuracy, confirm your qualifications are represented honestly, and decide what genuinely reflects your experience. Think of AI as a research assistant and drafting partner, never as the final decision-maker.</p>
+
+    <div class="mt-auto grid grid-cols-4 gap-2">
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-center"><p class="text-[10px] text-slate-500">STEP 1</p><p class="text-[11px] font-semibold">Target &amp; Research</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-center"><p class="text-[10px] text-slate-500">STEP 2</p><p class="text-[11px] font-semibold">Customize with AI</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-center"><p class="text-[10px] text-slate-500">STEP 3</p><p class="text-[11px] font-semibold">Apply &amp; Track</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-center"><p class="text-[10px] text-slate-500">STEP 4</p><p class="text-[11px] font-semibold">Prepare &amp; Follow Up</p></div>
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 04 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 5 — COMMAND CENTER ================= -->
+<section class="page" id="page-5">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER ONE</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">BUILD YOUR JOB SEARCH COMMAND CENTER</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Before sending a single application, define the parameters of your search. A clear command center prevents wasted time on jobs that were never a real fit.</p>
+
+    <p class="font-bold text-sm mb-2">Career Targeting Dashboard</p>
+    <div class="grid grid-cols-4 gap-2.5 mb-5">
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#2563eb" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Job Titles</p>
+        <div class="h-1.5 w-3/4 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Industries</p>
+        <div class="h-1.5 w-2/3 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Target Companies</p>
+        <div class="h-1.5 w-4/5 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#d946ef" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Location</p>
+        <div class="h-1.5 w-1/2 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Salary Range</p>
+        <div class="h-1.5 w-2/3 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Work Style</p>
+        <div class="h-1.5 w-3/4 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M13 2L3 14h7l-1 8 11-14h-7z"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Core Skills</p>
+        <div class="h-1.5 w-4/5 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-100 card">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-1.5" fill="none" stroke="#d946ef" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-6"/></svg>
+        <p class="text-[10px] font-bold uppercase text-slate-400">Experience Level</p>
+        <div class="h-1.5 w-1/2 bg-slate-100 rounded mt-2"></div>
+      </div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">Worksheet — Fill This In Before Day 1</p>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+      <p>1. Top 3 job titles I will search: ______________________</p>
+      <p>2. Industries I want to work in: ______________________</p>
+      <p>3. 10 target companies: ______________________</p>
+      <p>4. Preferred location(s): ______________________</p>
+      <p>5. Minimum acceptable salary: ______________________</p>
+      <p>6. Remote / hybrid / on-site: ______________________</p>
+      <p>7. Non-negotiable skills to use daily: ______________________</p>
+      <p>8. Years of relevant experience: ______________________</p>
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 05 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 6 — CHAPTER 2 / DEFINE YOUR IDEAL JOB ================= -->
+<section class="page" id="page-6">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">02</span>
+      <div><p class="mono text-xs text-purple-600 tracking-[0.3em]">CHAPTER TWO</p><h1 class="text-2xl font-black tracking-tight">DEFINE YOUR IDEAL JOB</h1></div>
+    </div>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">A focused search beats a broad one. Before customizing resumes or messaging recruiters, get specific about the role you are actually pursuing — this keeps every later step aligned.</p>
+
+    <div class="grid grid-cols-2 gap-4 mb-5">
+      <div class="space-y-2">
+        <div class="p-3 rounded-lg bg-blue-50 border border-blue-100"><p class="text-xs font-bold text-blue-700">Job Title Research</p><p class="text-[11px] text-slate-600">Search 3–5 title variations (e.g. "Project Manager," "Program Manager," "Delivery Lead") to see how employers describe the same role differently.</p></div>
+        <div class="p-3 rounded-lg bg-cyan-50 border border-cyan-100"><p class="text-xs font-bold text-cyan-700">Skill &amp; Experience Requirements</p><p class="text-[11px] text-slate-600">List the recurring hard skills, soft skills, and years of experience across 10 postings you're interested in.</p></div>
+      </div>
+      <div class="space-y-2">
+        <div class="p-3 rounded-lg bg-purple-50 border border-purple-100"><p class="text-xs font-bold text-purple-700">Industry Selection</p><p class="text-[11px] text-slate-600">Decide if you're industry-flexible or industry-specific — this changes how you frame your resume summary.</p></div>
+        <div class="p-3 rounded-lg bg-fuchsia-50 border border-fuchsia-100"><p class="text-xs font-bold text-fuchsia-700">Company Targeting</p><p class="text-[11px] text-slate-600">Build a list of 15–20 companies that match your values, industry, and growth stage.</p></div>
+      </div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">The Career-Targeting Funnel</p>
+    <svg viewBox="0 0 600 190" class="w-full h-auto mb-4">
+      <polygon points="60,15 540,15 470,70 130,70" fill="url(#gBlueCyan)" opacity="0.9"/>
+      <polygon points="130,70 470,70 410,120 190,120" fill="url(#gCyanPurple)" opacity="0.9"/>
+      <polygon points="190,120 410,120 360,165 240,165" fill="url(#gPurpleMag)" opacity="0.9"/>
+      <text x="300" y="42" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">All possible jobs / titles</text>
+      <text x="300" y="98" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Roles matching your skills</text>
+      <text x="300" y="146" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Ideal Job Profile</text>
+    </svg>
+
+    <p class="font-bold text-sm mb-2">Ideal Job Profile Framework</p>
+    <div class="grid grid-cols-5 gap-2 text-center">
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold text-slate-500">TITLE</p><p class="text-[11px]">Best-fit role name</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold text-slate-500">LEVEL</p><p class="text-[11px]">Seniority target</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold text-slate-500">INDUSTRY</p><p class="text-[11px]">1–3 sectors</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold text-slate-500">SKILLS</p><p class="text-[11px]">Top 5 strengths</p></div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold text-slate-500">KEYWORDS</p><p class="text-[11px]">Search terms</p></div>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 06 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 7 — KEYWORD BANK ================= -->
+<section class="page" id="page-7">
+  <div class="page-pad">
+    <p class="mono text-xs text-purple-600 tracking-[0.3em] mb-1">CHAPTER TWO</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">BUILD YOUR PERSONAL JOB-SEARCH KEYWORD BANK</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Keywords determine whether you're found in recruiter searches and whether your resume passes ATS filters. A strong keyword bank covers seven categories:</p>
+
+    <div class="grid grid-cols-4 gap-2 mb-5 text-[11px]">
+      <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-100"><p class="font-bold text-blue-700 mb-0.5">Title Variations</p>Marketing Manager, Growth Marketer</div>
+      <div class="p-2.5 rounded-lg bg-cyan-50 border border-cyan-100"><p class="font-bold text-cyan-700 mb-0.5">Industry Terms</p>B2B SaaS, E-commerce, Fintech</div>
+      <div class="p-2.5 rounded-lg bg-purple-50 border border-purple-100"><p class="font-bold text-purple-700 mb-0.5">Technical Skills</p>SEO, Google Analytics, HubSpot</div>
+      <div class="p-2.5 rounded-lg bg-fuchsia-50 border border-fuchsia-100"><p class="font-bold text-fuchsia-700 mb-0.5">Soft Skills</p>Cross-functional leadership</div>
+      <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-100"><p class="font-bold text-blue-700 mb-0.5">Certifications</p>Google Ads, PMP, HubSpot Cert.</div>
+      <div class="p-2.5 rounded-lg bg-cyan-50 border border-cyan-100"><p class="font-bold text-cyan-700 mb-0.5">Tools/Software</p>Asana, Salesforce, Figma</div>
+      <div class="p-2.5 rounded-lg bg-purple-50 border border-purple-100"><p class="font-bold text-purple-700 mb-0.5">Location Keywords</p>Remote, Hybrid–Chicago</div>
+      <div class="p-2.5 rounded-lg bg-fuchsia-50 border border-fuchsia-100"><p class="font-bold text-fuchsia-700 mb-0.5">Outcome Words</p>Increased, Reduced, Launched</div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">Example: Turning "Marketing Job" Into a Keyword System</p>
+    <svg viewBox="0 0 760 220" class="w-full h-auto">
+      <circle cx="120" cy="110" r="55" fill="url(#gNavyPurple)"/>
+      <text x="120" y="106" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">"Marketing</text>
+      <text x="120" y="122" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Job"</text>
+
+      <g stroke="#c7cbe0" stroke-width="1.5">
+        <line x1="170" y1="90" x2="300" y2="40"/>
+        <line x1="170" y1="105" x2="300" y2="100"/>
+        <line x1="170" y1="115" x2="300" y2="150"/>
+        <line x1="170" y1="130" x2="300" y2="195"/>
+      </g>
+      <g font-size="11" font-weight="600">
+        <rect x="300" y="20" width="220" height="34" rx="8" fill="#eff6ff"/><text x="315" y="42" fill="#1d4ed8">Digital Marketing Specialist</text>
+        <rect x="300" y="83" width="230" height="34" rx="8" fill="#ecfeff"/><text x="315" y="105" fill="#0e7490">Content Marketing Manager, B2B SaaS</text>
+        <rect x="300" y="133" width="230" height="34" rx="8" fill="#f5f3ff"/><text x="315" y="155" fill="#6d28d9">Growth Marketer — Paid + SEO</text>
+        <rect x="300" y="183" width="230" height="34" rx="8" fill="#fdf4ff"/><text x="315" y="205" fill="#a21caf">Marketing Manager, Remote (HubSpot)</text>
+      </g>
+    </svg>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 07 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 8 — CHAPTER 3 / ATS RESUME ================= -->
+<section class="page" id="page-8">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">03</span>
+      <div><p class="mono text-xs text-cyan-600 tracking-[0.3em]">CHAPTER THREE</p><h1 class="text-2xl font-black tracking-tight">BUILD AN ATS-FRIENDLY RESUME</h1></div>
+    </div>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Applicant Tracking Systems (ATS) scan, parse, and rank resumes before a recruiter reads them. Clean formatting and relevant keywords determine whether your resume even reaches a human.</p>
+
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div class="p-3 rounded-lg bg-red-50 border border-red-100">
+        <p class="text-xs font-bold text-red-600 mb-1">Bad Resume</p>
+        <ul class="text-[11px] text-slate-600 list-disc pl-4 space-y-0.5">
+          <li>Tables, columns, text boxes</li>
+          <li>Headers/footers with contact info</li>
+          <li>Vague duty-based bullets</li>
+          <li>No keywords from job posting</li>
+        </ul>
+      </div>
+      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-100">
+        <p class="text-xs font-bold text-emerald-600 mb-1">ATS-Friendly Resume</p>
+        <ul class="text-[11px] text-slate-600 list-disc pl-4 space-y-0.5">
+          <li>Single-column, simple formatting</li>
+          <li>Standard section headings</li>
+          <li>Achievement-focused bullets with metrics</li>
+          <li>Keywords matched to job description</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">Resume Anatomy</p>
+    <svg viewBox="0 0 500 260" class="w-full max-w-sm mx-auto h-auto">
+      <rect x="20" y="10" width="460" height="240" rx="10" fill="#fff" stroke="#e2e6f5" stroke-width="2"/>
+      <rect x="40" y="28" width="160" height="12" rx="3" fill="#1e293b"/>
+      <rect x="40" y="46" width="220" height="7" rx="3" fill="#94a3b8"/>
+      <line x1="40" y1="64" x2="460" y2="64" stroke="#e2e6f5"/>
+      <rect x="40" y="76" width="90" height="8" rx="3" fill="url(#gBlueCyan)"/>
+      <rect x="40" y="90" width="420" height="6" rx="3" fill="#cbd5e1"/>
+      <rect x="40" y="102" width="400" height="6" rx="3" fill="#cbd5e1"/>
+      <rect x="40" y="122" width="110" height="8" rx="3" fill="url(#gCyanPurple)"/>
+      <rect x="40" y="136" width="420" height="6" rx="3" fill="#cbd5e1"/>
+      <rect x="40" y="148" width="380" height="6" rx="3" fill="#cbd5e1"/>
+      <rect x="40" y="160" width="400" height="6" rx="3" fill="#cbd5e1"/>
+      <rect x="40" y="180" width="90" height="8" rx="3" fill="url(#gPurpleMag)"/>
+      <rect x="40" y="194" width="120" height="16" rx="8" fill="#eff6ff"/><text x="55" y="205" font-size="8" fill="#2563eb">Excel</text>
+      <rect x="170" y="194" width="120" height="16" rx="8" fill="#ecfeff"/><text x="185" y="205" font-size="8" fill="#0e7490">SQL</text>
+      <rect x="300" y="194" width="140" height="16" rx="8" fill="#f5f3ff"/><text x="315" y="205" font-size="8" fill="#6d28d9">Salesforce</text>
+      <!-- callouts -->
+      <circle cx="470" cy="34" r="9" fill="url(#gGold)"/><text x="470" y="38" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">1</text>
+      <circle cx="470" cy="82" r="9" fill="url(#gGold)"/><text x="470" y="86" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">2</text>
+      <circle cx="470" cy="128" r="9" fill="url(#gGold)"/><text x="470" y="132" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">3</text>
+    </svg>
+    <div class="flex justify-center gap-6 text-[10px] text-slate-500 -mt-2">
+      <span><b class="text-amber-600">1</b> Name + contact in body</span><span><b class="text-amber-600">2</b> Standard headings</span><span><b class="text-amber-600">3</b> Metric-driven bullets</span>
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 08 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 9 — AI RESUME WORKFLOW ================= -->
+<section class="page" id="page-9">
+  <div class="page-pad">
+    <p class="mono text-xs text-cyan-600 tracking-[0.3em] mb-1">CHAPTER THREE</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">USE AI TO IMPROVE YOUR RESUME</h1>
+
+    <svg viewBox="0 0 760 90" class="w-full h-auto mb-4">
+      <rect x="10" y="20" width="170" height="50" rx="10" fill="#eff6ff"/><text x="95" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Job Description</text><text x="95" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">+ Resume</text>
+      <path d="M185 45 L245 45" stroke="url(#gCyanPurple)" stroke-width="3"/><path d="M235 36 L248 45 L235 54" fill="none" stroke="url(#gCyanPurple)" stroke-width="3"/>
+      <rect x="255" y="20" width="170" height="50" rx="10" fill="#f5f3ff"/><text x="340" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">AI Gap Analysis</text>
+      <path d="M430 45 L490 45" stroke="url(#gCyanPurple)" stroke-width="3"/><path d="M480 36 L493 45 L480 54" fill="none" stroke="url(#gCyanPurple)" stroke-width="3"/>
+      <rect x="500" y="20" width="250" height="50" rx="10" fill="#ecfeff"/><text x="625" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Optimized Resume</text><text x="625" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">(Human-Verified)</text>
+    </svg>
+
+    <p class="font-bold text-sm mb-2">The 6-Step Workflow</p>
+    <ol class="text-xs text-slate-700 space-y-1.5 mb-4 list-decimal pl-5">
+      <li>Paste the full job description into your AI tool.</li>
+      <li>Provide your current resume as plain text.</li>
+      <li>Ask AI to identify missing keywords and skill gaps.</li>
+      <li>Have AI rewrite relevant bullet points for clarity and impact.</li>
+      <li>Verify every claim, number, and skill is accurate.</li>
+      <li>Manually edit tone and details so it sounds like you.</li>
+    </ol>
+
+    <p class="font-bold text-sm mb-2">Reusable AI Prompt — Resume Optimization</p>
+    <div class="promptbox">
+      <p><span class="lbl">ROLE:</span> You are an expert resume strategist and ATS specialist.</p>
+      <p><span class="lbl">CONTEXT:</span> Here is the job description: [paste job description]. Here is my current resume: [paste resume].</p>
+      <p><span class="lbl">TASK:</span> Identify missing keywords, compare my experience to the requirements, and suggest 5 improved bullet points using only the achievements I provide.</p>
+      <p><span class="lbl">CONSTRAINTS:</span> Do not invent metrics, job titles, employers, or skills I have not mentioned.</p>
+      <p><span class="lbl">OUTPUT:</span> A keyword gap list, then 5 rewritten bullet points in plain text.</p>
+    </div>
+
+    <div class="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+      <b>Important:</b> Never let AI fabricate experience, skills, qualifications, or achievements. Every line on your resume must be something you can speak to confidently in an interview.
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 09 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 10 — CHAPTER 4 / JOB DESCRIPTION ANALYSIS ================= -->
+<section class="page" id="page-10">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">04</span>
+      <div><p class="mono text-xs text-blue-600 tracking-[0.3em]">CHAPTER FOUR</p><h1 class="text-2xl font-black tracking-tight">JOB DESCRIPTION ANALYSIS</h1></div>
+    </div>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Every job description contains signals about what the employer actually prioritizes. Learning to read between the lines helps you tailor applications with precision.</p>
+
+    <p class="font-bold text-sm mb-2">Annotated Job Description Example</p>
+    <div class="relative p-4 rounded-xl bg-slate-50 border border-slate-100 text-[11.5px] leading-relaxed mb-4">
+      <p class="mb-2"><span class="bg-blue-200/70 px-1 rounded">3+ years of experience in digital marketing</span> required. Must be proficient in <span class="bg-cyan-200/70 px-1 rounded">SEO, Google Analytics, and HubSpot</span>. Responsible for <span class="bg-purple-200/70 px-1 rounded">managing campaigns end-to-end</span> and <span class="bg-fuchsia-200/70 px-1 rounded">collaborating cross-functionally with sales</span>. Preferred: experience in <span class="bg-amber-200/70 px-1 rounded">B2B SaaS environments</span>.</p>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="tag bg-blue-100 text-blue-700">Qualification</span>
+        <span class="tag bg-cyan-100 text-cyan-700">Required Skill</span>
+        <span class="tag bg-purple-100 text-purple-700">Core Responsibility</span>
+        <span class="tag bg-fuchsia-100 text-fuchsia-700">Hidden Priority: Teamwork</span>
+        <span class="tag bg-amber-100 text-amber-700">Preferred / Bonus</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="p-3 rounded-lg bg-white border border-slate-100 card">
+        <p class="text-xs font-bold mb-1">What to Extract</p>
+        <ul class="text-[11px] text-slate-600 list-disc pl-4 space-y-0.5">
+          <li>Required vs. preferred skills</li>
+          <li>Core responsibilities listed first</li>
+          <li>Repeated words or phrases</li>
+        </ul>
+      </div>
+      <div class="p-3 rounded-lg bg-white border border-slate-100 card">
+        <p class="text-xs font-bold mb-1">Hidden Priorities to Notice</p>
+        <ul class="text-[11px] text-slate-600 list-disc pl-4 space-y-0.5">
+          <li>Team size and reporting lines</li>
+          <li>Tone (fast-paced vs. structured)</li>
+          <li>Growth stage of the company</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 10 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 11 — JOB-SPECIFIC APPLICATION ================= -->
+<section class="page" id="page-11">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER FOUR</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">CREATE A JOB-SPECIFIC APPLICATION</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Customization is the single biggest lever for increasing interview opportunities. Follow this repeatable workflow for every application.</p>
+
+    <svg viewBox="0 0 260 420" class="mx-auto h-[300px]">
+      <g font-size="11" font-weight="700" text-anchor="middle">
+        <rect x="30" y="0" width="200" height="46" rx="10" fill="url(#gBlueCyan)"/><text x="130" y="28" fill="#fff">Job Description</text>
+        <path d="M130 46 L130 66" stroke="#c7cbe0" stroke-width="3"/><path d="M122 58 L130 68 L138 58" fill="none" stroke="#c7cbe0" stroke-width="3"/>
+        <rect x="30" y="68" width="200" height="46" rx="10" fill="#eff6ff"/><text x="130" y="96" fill="#1d4ed8">Keyword Extraction</text>
+        <path d="M130 114 L130 134" stroke="#c7cbe0" stroke-width="3"/><path d="M122 126 L130 136 L138 126" fill="none" stroke="#c7cbe0" stroke-width="3"/>
+        <rect x="30" y="136" width="200" height="46" rx="10" fill="#ecfeff"/><text x="130" y="164" fill="#0e7490">Resume Customization</text>
+        <path d="M130 182 L130 202" stroke="#c7cbe0" stroke-width="3"/><path d="M122 194 L130 204 L138 194" fill="none" stroke="#c7cbe0" stroke-width="3"/>
+        <rect x="30" y="204" width="200" height="46" rx="10" fill="#f5f3ff"/><text x="130" y="232" fill="#6d28d9">Cover Letter</text>
+        <path d="M130 250 L130 270" stroke="#c7cbe0" stroke-width="3"/><path d="M122 262 L130 272 L138 262" fill="none" stroke="#c7cbe0" stroke-width="3"/>
+        <rect x="30" y="272" width="200" height="46" rx="10" fill="#fdf4ff"/><text x="130" y="300" fill="#a21caf">Application</text>
+        <path d="M130 318 L130 338" stroke="#c7cbe0" stroke-width="3"/><path d="M122 330 L130 340 L138 330" fill="none" stroke="#c7cbe0" stroke-width="3"/>
+        <rect x="30" y="340" width="200" height="46" rx="10" fill="url(#gPurpleMag)"/><text x="130" y="368" fill="#fff">Follow-Up</text>
+      </g>
+    </svg>
+
+    <p class="font-bold text-sm mt-3 mb-2">Application Checklist</p>
+    <div class="grid grid-cols-2 gap-x-4">
+      <div class="check-item"><div class="box"></div>Resume keywords match top 8 requirements</div>
+      <div class="check-item"><div class="box"></div>Cover letter references the company by name</div>
+      <div class="check-item"><div class="box"></div>Bullet points reflect this job's priorities</div>
+      <div class="check-item"><div class="box"></div>Contact info and links double-checked</div>
+      <div class="check-item"><div class="box"></div>File names are professional (Name_Resume.pdf)</div>
+      <div class="check-item"><div class="box"></div>Application logged in tracker immediately</div>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 11 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 12 — CHAPTER 5 / COVER LETTERS ================= -->
+<section class="page" id="page-12">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">05</span>
+      <div><p class="mono text-xs text-purple-600 tracking-[0.3em]">CHAPTER FIVE</p><h1 class="text-2xl font-black tracking-tight">WRITE BETTER COVER LETTERS WITH AI</h1></div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5">
+      <div>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">A strong cover letter is short, specific, and shows you understand the company's needs — not a repeat of your resume.</p>
+        <div class="space-y-1.5 text-xs">
+          <p><span class="font-bold text-purple-700">1. Strong opening —</span> Name the role and one relevant strength immediately.</p>
+          <p><span class="font-bold text-purple-700">2. Relevant experience —</span> One or two concrete examples tied to the job.</p>
+          <p><span class="font-bold text-purple-700">3. Company connection —</span> Reference their product, mission, or recent news.</p>
+          <p><span class="font-bold text-purple-700">4. Value proposition —</span> State what you'll bring in the first 90 days.</p>
+          <p><span class="font-bold text-purple-700">5. Strong closing —</span> Confident call to action, no generic filler.</p>
+        </div>
+      </div>
+      <svg viewBox="0 0 260 320" class="mx-auto">
+        <rect x="10" y="5" width="240" height="310" rx="10" fill="#fff" stroke="#e2e6f5" stroke-width="2"/>
+        <rect x="30" y="25" width="90" height="8" rx="3" fill="url(#gPurpleMag)"/>
+        <rect x="30" y="42" width="140" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="70" width="200" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="82" width="190" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="94" width="200" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="106" width="150" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="128" width="200" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="140" width="200" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="152" width="170" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="174" width="200" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="186" width="140" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="220" width="90" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="30" y="240" width="70" height="18" rx="4" fill="url(#gCyanPurple)"/>
+        <circle cx="215" cy="35" r="14" fill="url(#gGold)"/>
+        <path d="M209 35 l4 4 l8 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p class="font-bold text-sm mb-2 mt-3">Reusable AI Prompt — Cover Letter</p>
+    <div class="promptbox">
+      <p><span class="lbl">ROLE:</span> You are a professional cover letter writer.</p>
+      <p><span class="lbl">CONTEXT:</span> Job description: [paste]. My resume highlights: [paste 2–3 achievements]. Company detail I want to mention: [paste].</p>
+      <p><span class="lbl">TASK:</span> Draft a 3-paragraph cover letter connecting my real achievements to this role's needs.</p>
+      <p><span class="lbl">CONSTRAINTS:</span> Keep it under 250 words. No generic phrases like "I am a hard worker." Use only facts I provided.</p>
+      <p><span class="lbl">OUTPUT:</span> A ready-to-edit cover letter draft.</p>
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 12 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 13 — HUMANIZE PERSONALIZATION ================= -->
+<section class="page" id="page-13">
+  <div class="page-pad">
+    <p class="mono text-xs text-purple-600 tracking-[0.3em] mb-1">CHAPTER FIVE</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">PERSONALIZATION THAT DOESN'T SOUND AI-GENERATED</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">AI drafts are a starting point. Recruiters can often spot generic AI phrasing — here's how to make every application sound authentically like you.</p>
+
+    <div class="grid grid-cols-2 gap-2 mb-4 text-[11px]">
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">✓ Add specific company details (product names, recent news)</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">✓ Use a real personal example, not a generic scenario</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">✓ Remove stock phrases like "team player" or "self-starter"</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">✓ Read it aloud — rewrite anything that doesn't sound like you</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">✓ Add one measurable, truthful achievement</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">✓ Fact-check every name, number, and claim before sending</div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">AI Draft → Human Edit → Authentic Application</p>
+    <svg viewBox="0 0 780 130" class="w-full h-auto">
+      <rect x="10" y="15" width="230" height="100" rx="12" fill="#f5f3ff"/>
+      <text x="30" y="38" font-size="11" font-weight="700" fill="#6d28d9">AI DRAFT</text>
+      <text x="30" y="58" font-size="9.5" fill="#4c1d95">"I am a highly motivated</text>
+      <text x="30" y="72" font-size="9.5" fill="#4c1d95">professional with a passion</text>
+      <text x="30" y="86" font-size="9.5" fill="#4c1d95">for excellence..."</text>
+
+      <path d="M250 65 L305 65" stroke="url(#gCyanPurple)" stroke-width="3"/><path d="M295 56 L308 65 L295 74" fill="none" stroke="url(#gCyanPurple)" stroke-width="3"/>
+
+      <rect x="315" y="15" width="230" height="100" rx="12" fill="#ecfeff"/>
+      <text x="335" y="38" font-size="11" font-weight="700" fill="#0e7490">HUMAN EDIT</text>
+      <text x="335" y="58" font-size="9.5" fill="#164e63">Cut generic lines, added</text>
+      <text x="335" y="72" font-size="9.5" fill="#164e63">a real project result and</text>
+      <text x="335" y="86" font-size="9.5" fill="#164e63">company-specific detail.</text>
+
+      <path d="M555 65 L610 65" stroke="url(#gCyanPurple)" stroke-width="3"/><path d="M600 56 L613 65 L600 74" fill="none" stroke="url(#gCyanPurple)" stroke-width="3"/>
+
+      <rect x="620" y="15" width="150" height="100" rx="12" fill="url(#gBlueCyan)"/>
+      <text x="695" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">AUTHENTIC</text>
+      <text x="695" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">APPLICATION</text>
+    </svg>
+
+    <div class="mt-auto p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+      Never misrepresent your qualifications. Personalization means adding truthful specificity — not inventing new facts.
+    </div>
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 13 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 14 — CHAPTER 6 / LINKEDIN OPTIMIZATION ================= -->
+<section class="page" id="page-14">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">06</span>
+      <div><p class="mono text-xs text-cyan-600 tracking-[0.3em]">CHAPTER SIX</p><h1 class="text-2xl font-black tracking-tight">OPTIMIZE YOUR LINKEDIN PROFILE</h1></div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5">
+      <svg viewBox="0 0 280 320" class="mx-auto">
+        <rect x="10" y="5" width="260" height="310" rx="14" fill="#fff" stroke="#e2e6f5" stroke-width="2"/>
+        <rect x="10" y="5" width="260" height="60" rx="14" fill="url(#gCyanPurple)"/>
+        <circle cx="60" cy="65" r="34" fill="#fff"/>
+        <circle cx="60" cy="65" r="28" fill="#cbd5e1"/>
+        <circle cx="60" cy="56" r="10" fill="#94a3b8"/><path d="M40 82 a20 16 0 0140 0" fill="#94a3b8"/>
+        <rect x="110" y="88" width="140" height="9" rx="3" fill="#1e293b"/>
+        <rect x="110" y="102" width="120" height="7" rx="3" fill="#64748b"/>
+        <rect x="20" y="145" width="240" height="7" rx="3" fill="#334155"/>
+        <rect x="20" y="160" width="230" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="20" y="171" width="220" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="20" y="182" width="200" height="6" rx="3" fill="#cbd5e1"/>
+        <rect x="20" y="205" width="60" height="8" rx="3" fill="url(#gBlueCyan)"/>
+        <rect x="20" y="220" width="70" height="18" rx="9" fill="#eff6ff"/><text x="55" y="232" font-size="8" text-anchor="middle" fill="#2563eb">SEO</text>
+        <rect x="95" y="220" width="80" height="18" rx="9" fill="#ecfeff"/><text x="135" y="232" font-size="8" text-anchor="middle" fill="#0e7490">Analytics</text>
+        <rect x="180" y="220" width="80" height="18" rx="9" fill="#f5f3ff"/><text x="220" y="232" font-size="8" text-anchor="middle" fill="#6d28d9">Strategy</text>
+        <rect x="20" y="255" width="60" height="8" rx="3" fill="url(#gPurpleMag)"/>
+        <rect x="20" y="270" width="70" height="45" rx="6" fill="#f1f5f9"/>
+        <rect x="98" y="270" width="70" height="45" rx="6" fill="#f1f5f9"/>
+        <rect x="176" y="270" width="70" height="45" rx="6" fill="#f1f5f9"/>
+      </svg>
+      <div>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">Recruiters search LinkedIn using the same keyword logic as ATS systems. Optimize every section for discoverability and credibility.</p>
+        <p class="font-bold text-xs mb-1.5">Profile Optimization Checklist</p>
+        <div class="space-y-1">
+          <div class="check-item"><div class="box"></div>Professional, high-resolution photo</div>
+          <div class="check-item"><div class="box"></div>Headline with role + specialty + value</div>
+          <div class="check-item"><div class="box"></div>About section tells a clear career story</div>
+          <div class="check-item"><div class="box"></div>Experience bullets mirror resume achievements</div>
+          <div class="check-item"><div class="box"></div>Skills section matches target job keywords</div>
+          <div class="check-item"><div class="box"></div>Featured section shows work samples/links</div>
+          <div class="check-item"><div class="box"></div>Open-to-work setting configured appropriately</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 14 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 15 — RECRUITER DISCOVERY ================= -->
+<section class="page" id="page-15">
+  <div class="page-pad">
+    <p class="mono text-xs text-cyan-600 tracking-[0.3em] mb-1">CHAPTER SIX</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">USE LINKEDIN FOR RECRUITER DISCOVERY</h1>
+
+    <div class="grid grid-cols-3 gap-3 mb-4">
+      <svg viewBox="0 0 200 160" class="w-full">
+        <circle cx="100" cy="40" r="18" fill="url(#gBlueCyan)"/>
+        <circle cx="40" cy="110" r="16" fill="url(#gCyanPurple)"/>
+        <circle cx="160" cy="110" r="16" fill="url(#gPurpleMag)"/>
+        <circle cx="100" cy="130" r="14" fill="#e2e6f5"/>
+        <line x1="100" y1="58" x2="40" y2="95" stroke="#c7cbe0" stroke-width="2"/>
+        <line x1="100" y1="58" x2="160" y2="95" stroke="#c7cbe0" stroke-width="2"/>
+        <line x1="100" y1="58" x2="100" y2="118" stroke="#c7cbe0" stroke-width="2"/>
+        <line x1="40" y1="122" x2="100" y2="130" stroke="#c7cbe0" stroke-width="2"/>
+        <line x1="160" y1="122" x2="100" y2="130" stroke="#c7cbe0" stroke-width="2"/>
+      </svg>
+      <div class="col-span-2 flex flex-col justify-center text-xs text-slate-600 space-y-1.5">
+        <p><b class="text-cyan-700">Find recruiters:</b> Search "Recruiter" + company name, or use LinkedIn's people search with target industry filters.</p>
+        <p><b class="text-cyan-700">Find hiring managers:</b> Search the department + title (e.g. "Head of Marketing" at target companies).</p>
+        <p><b class="text-cyan-700">Engage first:</b> Comment thoughtfully on posts before sending a connection request.</p>
+        <p><b class="text-cyan-700">Follow target companies:</b> Stay visible in their content and hiring updates.</p>
+      </div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">Outreach Templates</p>
+    <div class="space-y-2">
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+        <p class="text-[10px] font-bold text-blue-600 uppercase mb-1">1. Connection Request</p>
+        <p class="text-[11px] text-slate-600 italic">"Hi [Name], I admire the work [Company] is doing in [space]. I'm exploring [role type] opportunities and would love to connect and follow your updates."</p>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+        <p class="text-[10px] font-bold text-purple-600 uppercase mb-1">2. Recruiter Message</p>
+        <p class="text-[11px] text-slate-600 italic">"Hi [Name], I saw the [Job Title] opening at [Company]. My background in [skill/industry] aligns closely, and I've applied — happy to share more context if useful."</p>
+      </div>
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+        <p class="text-[10px] font-bold text-cyan-600 uppercase mb-1">3. Follow-Up Message</p>
+        <p class="text-[11px] text-slate-600 italic">"Hi [Name], following up on my application for [Job Title]. Still very interested — let me know if any additional information would help."</p>
+      </div>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 15 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 16 — CHAPTER 7 / APPLICATION TRACKER ================= -->
+<section class="page" id="page-16">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">07</span>
+      <div><p class="mono text-xs text-blue-600 tracking-[0.3em]">CHAPTER SEVEN</p><h1 class="text-2xl font-black tracking-tight">BUILD YOUR APPLICATION TRACKER</h1></div>
+    </div>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">A spreadsheet tracker keeps your search organized and prevents missed follow-ups. Recreate this structure in Sheets, Excel, or Notion.</p>
+
+    <div class="rounded-xl overflow-hidden border border-slate-200 card mb-4">
+      <table class="w-full text-[9.5px]">
+        <thead class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
+          <tr><th class="p-2 text-left">Company</th><th class="p-2 text-left">Position</th><th class="p-2 text-left">Applied</th><th class="p-2 text-left">Resume Ver.</th><th class="p-2 text-left">Contact</th><th class="p-2 text-left">Status</th><th class="p-2 text-left">Follow-up</th><th class="p-2 text-left">Interview</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr class="bg-white"><td class="p-2">Northwind Co.</td><td class="p-2">Marketing Mgr</td><td class="p-2">Apr 2</td><td class="p-2">v3</td><td class="p-2">J. Lee</td><td class="p-2"><span class="tag bg-blue-100 text-blue-700">Applied</span></td><td class="p-2">Apr 9</td><td class="p-2">—</td></tr>
+          <tr class="bg-slate-50"><td class="p-2">Vertex Labs</td><td class="p-2">Growth Lead</td><td class="p-2">Apr 3</td><td class="p-2">v2</td><td class="p-2">R. Cole</td><td class="p-2"><span class="tag bg-amber-100 text-amber-700">Interviewing</span></td><td class="p-2">Apr 10</td><td class="p-2">Apr 12</td></tr>
+          <tr class="bg-white"><td class="p-2">Brightline</td><td class="p-2">Content Lead</td><td class="p-2">Apr 5</td><td class="p-2">v3</td><td class="p-2">—</td><td class="p-2"><span class="tag bg-emerald-100 text-emerald-700">Offer</span></td><td class="p-2">—</td><td class="p-2">Apr 8</td></tr>
+          <tr class="bg-slate-50"><td class="p-2">Data Forge</td><td class="p-2">Product Mktg</td><td class="p-2">Apr 6</td><td class="p-2">v1</td><td class="p-2">M. Park</td><td class="p-2"><span class="tag bg-slate-200 text-slate-600">No Response</span></td><td class="p-2">Apr 13</td><td class="p-2">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="font-bold text-sm mb-2">Columns to Include</p>
+    <div class="grid grid-cols-5 gap-2 text-[10px] text-center">
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Company</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Position</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Job URL</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Date Applied</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Resume Version</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Contact</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Status</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Follow-up Date</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Interview Date</div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-100">Notes</div>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 16 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 17 — SMART APPLICATION SYSTEM ================= -->
+<section class="page" id="page-17">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER SEVEN</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">THE SMART APPLICATION SYSTEM</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Not every job deserves equal effort. Prioritize your time using three tiers so your best energy goes toward the strongest-fit opportunities.</p>
+
+    <svg viewBox="0 0 500 240" class="mx-auto h-52">
+      <polygon points="250,10 300,70 200,70" fill="url(#gGold)"/>
+      <polygon points="200,70 300,70 340,140 160,140" fill="url(#gCyanPurple)"/>
+      <polygon points="160,140 340,140 390,220 110,220" fill="url(#gBlueCyan)" opacity="0.85"/>
+      <text x="250" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">TIER 1</text>
+      <text x="250" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">TIER 2</text>
+      <text x="250" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">TIER 3</text>
+    </svg>
+
+    <div class="grid grid-cols-3 gap-3 mt-3">
+      <div class="p-3 rounded-lg bg-amber-50 border border-amber-100">
+        <p class="text-xs font-bold text-amber-700 mb-1">Tier 1 — Dream / High-Fit</p>
+        <p class="text-[11px] text-slate-600">Deep customization, direct outreach to employees, full cover letter. ~50% of your weekly time.</p>
+      </div>
+      <div class="p-3 rounded-lg bg-purple-50 border border-purple-100">
+        <p class="text-xs font-bold text-purple-700 mb-1">Tier 2 — Strong Fit</p>
+        <p class="text-[11px] text-slate-600">Tailored resume and shorter cover letter. ~35% of your weekly time.</p>
+      </div>
+      <div class="p-3 rounded-lg bg-blue-50 border border-blue-100">
+        <p class="text-xs font-bold text-blue-700 mb-1">Tier 3 — Backup</p>
+        <p class="text-[11px] text-slate-600">Quick keyword-matched resume swap, no cover letter needed. ~15% of your time.</p>
+      </div>
+    </div>
+
+    <div class="mt-auto p-3 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-600">
+      Aim for a weekly mix: 3–5 Tier 1 applications, 5–8 Tier 2, and 5–10 Tier 3 — keeping volume balanced with quality.
+    </div>
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 17 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 18 — CHAPTER 8 / AI INTERVIEW PREP ================= -->
+<section class="page" id="page-18">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">08</span>
+      <div><p class="mono text-xs text-purple-600 tracking-[0.3em]">CHAPTER EIGHT</p><h1 class="text-2xl font-black tracking-tight">AI INTERVIEW PREPARATION</h1></div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5 items-center mb-4">
+      <div>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">AI can accelerate your preparation dramatically — researching companies, drafting likely questions, and structuring practice sessions.</p>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div class="p-2 rounded-lg bg-purple-50">Research the company &amp; interviewers</div>
+          <div class="p-2 rounded-lg bg-fuchsia-50">Predict likely questions</div>
+          <div class="p-2 rounded-lg bg-blue-50">Prepare STAR stories</div>
+          <div class="p-2 rounded-lg bg-cyan-50">Practice technical questions</div>
+          <div class="p-2 rounded-lg bg-purple-50">Practice behavioral questions</div>
+          <div class="p-2 rounded-lg bg-fuchsia-50">Prepare smart questions to ask</div>
+        </div>
+      </div>
+      <svg viewBox="0 0 260 260" class="mx-auto">
+        <circle cx="130" cy="70" r="40" fill="url(#gPurpleMag)"/>
+        <circle cx="115" cy="60" r="6" fill="#fff"/><circle cx="145" cy="60" r="6" fill="#fff"/>
+        <rect x="105" y="105" width="50" height="8" rx="4" fill="url(#gPurpleMag)"/>
+        <rect x="30" y="150" width="200" height="42" rx="12" fill="#f5f3ff"/>
+        <text x="45" y="175" font-size="9.5" fill="#6d28d9">"Tell me about a time you led a project..."</text>
+        <rect x="60" y="200" width="200" height="42" rx="12" fill="#eff6ff"/>
+        <text x="75" y="225" font-size="9.5" fill="#1d4ed8">My STAR answer: Situation...</text>
+      </svg>
+    </div>
+
+    <p class="text-xs text-slate-600 leading-relaxed">Treat AI mock sessions as rehearsal, not the performance itself — the goal is to walk into the real interview more confident, not to memorize scripted answers word-for-word.</p>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 18 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 19 — STAR STORY BANK ================= -->
+<section class="page" id="page-19">
+  <div class="page-pad">
+    <p class="mono text-xs text-purple-600 tracking-[0.3em] mb-1">CHAPTER EIGHT</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">BUILD YOUR STAR STORY BANK</h1>
+
+    <svg viewBox="0 0 760 110" class="w-full h-auto mb-4">
+      <g font-size="11" font-weight="700" text-anchor="middle">
+        <rect x="10" y="10" width="170" height="80" rx="12" fill="#eff6ff"/><circle cx="95" cy="35" r="14" fill="url(#gBlueCyan)"/><text x="95" y="40" fill="#fff">S</text><text x="95" y="65" fill="#1d4ed8" font-size="10">Situation</text><text x="95" y="80" fill="#64748b" font-size="8" font-weight="400">Context &amp; setting</text>
+        <rect x="200" y="10" width="170" height="80" rx="12" fill="#ecfeff"/><circle cx="285" cy="35" r="14" fill="url(#gCyanPurple)"/><text x="285" y="40" fill="#fff">T</text><text x="285" y="65" fill="#0e7490" font-size="10">Task</text><text x="285" y="80" fill="#64748b" font-size="8" font-weight="400">Your responsibility</text>
+        <rect x="390" y="10" width="170" height="80" rx="12" fill="#f5f3ff"/><circle cx="475" cy="35" r="14" fill="url(#gPurpleMag)"/><text x="475" y="40" fill="#fff">A</text><text x="475" y="65" fill="#6d28d9" font-size="10">Action</text><text x="475" y="80" fill="#64748b" font-size="8" font-weight="400">Steps you took</text>
+        <rect x="580" y="10" width="170" height="80" rx="12" fill="#fdf4ff"/><circle cx="665" cy="35" r="14" fill="url(#gGold)"/><text x="665" y="40" fill="#fff">R</text><text x="665" y="65" fill="#a21caf" font-size="10">Result</text><text x="665" y="80" fill="#64748b" font-size="8" font-weight="400">Measurable outcome</text>
+      </g>
+    </svg>
+
+    <p class="font-bold text-sm mb-2">Prepare One Story for Each Category</p>
+    <div class="grid grid-cols-5 gap-2 text-center text-[11px]">
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100"><p class="text-lg mb-1">👑</p>Leadership</div>
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100"><p class="text-lg mb-1">🧩</p>Problem Solving</div>
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100"><p class="text-lg mb-1">⚖️</p>Conflict</div>
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100"><p class="text-lg mb-1">📈</p>Failure / Learning</div>
+      <div class="p-3 rounded-lg bg-slate-50 border border-slate-100"><p class="text-lg mb-1">🏆</p>Achievement</div>
+    </div>
+
+    <div class="mt-auto p-3 rounded-lg bg-blue-50 border border-blue-100 text-[11px] text-slate-600">
+      Tip: Write each story out fully once, then compress it to a 60–90 second spoken version you can adapt to different questions.
+    </div>
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 19 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 20 — CHAPTER 9 / AI MOCK INTERVIEW ================= -->
+<section class="page" id="page-20">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">09</span>
+      <div><p class="mono text-xs text-cyan-600 tracking-[0.3em]">CHAPTER NINE</p><h1 class="text-2xl font-black tracking-tight">AI MOCK INTERVIEW SYSTEM</h1></div>
+    </div>
+
+    <svg viewBox="0 0 500 100" class="w-full mb-3">
+      <circle cx="100" cy="50" r="34" fill="url(#gBlueCyan)"/><text x="100" y="55" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">YOU</text>
+      <path d="M150 40 Q250 10 350 40" stroke="url(#gCyanPurple)" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
+      <path d="M150 60 Q250 90 350 60" stroke="url(#gCyanPurple)" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
+      <circle cx="400" cy="50" r="34" fill="url(#gPurpleMag)"/><text x="400" y="47" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">AI</text><text x="400" y="59" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">INTERVIEWER</text>
+    </svg>
+
+    <ol class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-slate-700 list-decimal pl-5 mb-3">
+      <li>Select the specific job you're preparing for.</li>
+      <li>Paste the job description into your AI tool.</li>
+      <li>Ask AI to act as the interviewer for that role.</li>
+      <li>Answer each question out loud or in writing.</li>
+      <li>Request specific feedback on clarity and structure.</li>
+      <li>Revise weak answers and try again.</li>
+      <li>Repeat until answers feel natural, not memorized.</li>
+    </ol>
+
+    <p class="font-bold text-sm mb-2">Reusable AI Prompt — Mock Interview</p>
+    <div class="promptbox">
+      <p><span class="lbl">ROLE:</span> You are an experienced hiring manager conducting a real interview.</p>
+      <p><span class="lbl">CONTEXT:</span> Job description: [paste]. My background: [1–2 sentence summary].</p>
+      <p><span class="lbl">TASK:</span> Ask me one interview question at a time — a mix of behavioral and role-specific questions. After each answer, give brief, honest feedback before the next question.</p>
+      <p><span class="lbl">CONSTRAINTS:</span> Keep feedback specific and constructive, not generic praise.</p>
+      <p><span class="lbl">OUTPUT:</span> One question → wait for my answer → feedback → next question.</p>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 20 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 21 — FOLLOW-UP COMMUNICATION ================= -->
+<section class="page" id="page-21">
+  <div class="page-pad">
+    <p class="mono text-xs text-cyan-600 tracking-[0.3em] mb-1">CHAPTER NINE</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">FOLLOW-UP &amp; RECRUITER COMMUNICATION</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Professional, well-timed follow-up shows genuine interest without becoming a nuisance. Use this timeline as your default cadence.</p>
+
+    <svg viewBox="0 0 780 100" class="w-full h-auto mb-4">
+      <line x1="30" y1="50" x2="750" y2="50" stroke="#dbe0f5" stroke-width="4"/>
+      <g font-size="9.5" text-anchor="middle" font-weight="600">
+        <circle cx="80" cy="50" r="10" fill="url(#gBlueCyan)"/><text x="80" y="30" fill="#1d4ed8">Day 0</text><text x="80" y="75" fill="#334">Applied</text>
+        <circle cx="260" cy="50" r="10" fill="url(#gCyanPurple)"/><text x="260" y="30" fill="#0e7490">Day 5-7</text><text x="260" y="75" fill="#334">Polite follow-up</text>
+        <circle cx="440" cy="50" r="10" fill="url(#gPurpleMag)"/><text x="440" y="30" fill="#6d28d9">After interview</text><text x="440" y="75" fill="#334">Thank-you note (24hr)</text>
+        <circle cx="620" cy="50" r="10" fill="url(#gGold)"/><text x="620" y="30" fill="#a21caf">1 week later</text><text x="620" y="75" fill="#334">Status follow-up</text>
+        <circle cx="730" cy="50" r="9" fill="#94a3b8"/><text x="730" y="30" fill="#64748b">Ongoing</text><text x="730" y="75" fill="#334">Stay professional</text>
+      </g>
+    </svg>
+
+    <div class="grid grid-cols-2 gap-2 text-[11px]">
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-blue-700">After Applying:</b> "Hi [Name], I recently applied for [Role] and wanted to express my continued interest. Happy to answer any questions."</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-purple-700">After Recruiter Call:</b> "Thank you for the call today — I enjoyed learning more about [detail]. Looking forward to next steps."</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-cyan-700">Thank-You After Interview:</b> "Thank you for your time today. I especially enjoyed discussing [topic] and remain excited about the opportunity."</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-fuchsia-700">Status Follow-Up:</b> "Hi [Name], checking in on the timeline for [Role]. Please let me know if you need anything further from me."</div>
+    </div>
+
+    <div class="mt-auto p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+      Space follow-ups at least 5–7 business days apart. One clear message beats several rushed ones.
+    </div>
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 21 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 22 — CHAPTER 10 / 30-DAY PLAN ================= -->
+<section class="page" id="page-22">
+  <div class="page-pad">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="chapnum">10</span>
+      <div><p class="mono text-xs text-blue-600 tracking-[0.3em]">CHAPTER TEN</p><h1 class="text-2xl font-black tracking-tight">THE COMPLETE 30-DAY JOB SEARCH PLAN</h1></div>
+    </div>
+
+    <div class="grid grid-cols-6 gap-2 mb-4">
+      <div class="p-3 rounded-xl bg-blue-50 border border-blue-100 text-center"><p class="font-black text-lg text-blue-700">1–3</p><p class="text-[10px] font-semibold text-blue-800">Career Positioning</p></div>
+      <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-100 text-center"><p class="font-black text-lg text-cyan-700">4–7</p><p class="text-[10px] font-semibold text-cyan-800">Resume + LinkedIn</p></div>
+      <div class="p-3 rounded-xl bg-purple-50 border border-purple-100 text-center"><p class="font-black text-lg text-purple-700">8–14</p><p class="text-[10px] font-semibold text-purple-800">Targeted Applications</p></div>
+      <div class="p-3 rounded-xl bg-fuchsia-50 border border-fuchsia-100 text-center"><p class="font-black text-lg text-fuchsia-700">15–21</p><p class="text-[10px] font-semibold text-fuchsia-800">Networking + Outreach</p></div>
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-100 text-center"><p class="font-black text-lg text-amber-700">22–26</p><p class="text-[10px] font-semibold text-amber-800">Interview Prep</p></div>
+      <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-center"><p class="font-black text-lg text-emerald-700">27–30</p><p class="text-[10px] font-semibold text-emerald-800">Optimize + Follow-Up</p></div>
+    </div>
+
+    <p class="font-bold text-sm mb-2">30-Day Calendar View</p>
+    <div class="grid grid-cols-10 gap-1.5 flex-1">
+      <!-- 30-day calendar cells -->
+      <div class="aspect-square rounded-md bg-blue-500 text-white text-[9px] flex items-center justify-center font-bold">1</div>
+      <div class="aspect-square rounded-md bg-blue-500 text-white text-[9px] flex items-center justify-center font-bold">2</div>
+      <div class="aspect-square rounded-md bg-blue-500 text-white text-[9px] flex items-center justify-center font-bold">3</div>
+      <div class="aspect-square rounded-md bg-cyan-500 text-white text-[9px] flex items-center justify-center font-bold">4</div>
+      <div class="aspect-square rounded-md bg-cyan-500 text-white text-[9px] flex items-center justify-center font-bold">5</div>
+      <div class="aspect-square rounded-md bg-cyan-500 text-white text-[9px] flex items-center justify-center font-bold">6</div>
+      <div class="aspect-square rounded-md bg-cyan-500 text-white text-[9px] flex items-center justify-center font-bold">7</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">8</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">9</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">10</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">11</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">12</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">13</div>
+      <div class="aspect-square rounded-md bg-purple-500 text-white text-[9px] flex items-center justify-center font-bold">14</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">15</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">16</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">17</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">18</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">19</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">20</div>
+      <div class="aspect-square rounded-md bg-fuchsia-500 text-white text-[9px] flex items-center justify-center font-bold">21</div>
+      <div class="aspect-square rounded-md bg-amber-500 text-white text-[9px] flex items-center justify-center font-bold">22</div>
+      <div class="aspect-square rounded-md bg-amber-500 text-white text-[9px] flex items-center justify-center font-bold">23</div>
+      <div class="aspect-square rounded-md bg-amber-500 text-white text-[9px] flex items-center justify-center font-bold">24</div>
+      <div class="aspect-square rounded-md bg-amber-500 text-white text-[9px] flex items-center justify-center font-bold">25</div>
+      <div class="aspect-square rounded-md bg-amber-500 text-white text-[9px] flex items-center justify-center font-bold">26</div>
+      <div class="aspect-square rounded-md bg-emerald-500 text-white text-[9px] flex items-center justify-center font-bold">27</div>
+      <div class="aspect-square rounded-md bg-emerald-500 text-white text-[9px] flex items-center justify-center font-bold">28</div>
+      <div class="aspect-square rounded-md bg-emerald-500 text-white text-[9px] flex items-center justify-center font-bold">29</div>
+      <div class="aspect-square rounded-md bg-emerald-500 text-white text-[9px] flex items-center justify-center font-bold">30</div>
+    </div>
+
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 22 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 23 — DAILY ROUTINE ================= -->
+<section class="page" id="page-23">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER TEN</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">DAILY JOB SEARCH ROUTINE</h1>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Consistency beats intensity. A focused 90–110 minute daily routine, repeated for 30 days, builds real momentum.</p>
+
+    <div class="grid grid-cols-2 gap-6 items-center">
+      <svg viewBox="0 0 200 200" class="mx-auto">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#e2e6f5" stroke-width="22"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2563eb" stroke-width="22" stroke-dasharray="150.8 351.9" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#06b6d4" stroke-width="22" stroke-dasharray="150.8 351.9" stroke-dashoffset="-150.8" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#7c3aed" stroke-width="22" stroke-dasharray="100.5 402.1" stroke-dashoffset="-301.6" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#d946ef" stroke-width="22" stroke-dasharray="100.5 402.1" stroke-dashoffset="-402.1" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#fbbf24" stroke-width="22" stroke-dasharray="50.3 452.4" stroke-dashoffset="-502.6" transform="rotate(-90 100 100)"/>
+        <text x="100" y="95" text-anchor="middle" font-size="22" font-weight="900" fill="#1a1b2e">110</text>
+        <text x="100" y="112" text-anchor="middle" font-size="9" fill="#64748b">minutes/day</text>
+      </svg>
+      <div class="space-y-1.5 text-xs">
+        <p class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> 30 min — Find opportunities</p>
+        <p class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-cyan-500 inline-block"></span> 30 min — Customize applications</p>
+        <p class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-600 inline-block"></span> 20 min — Networking</p>
+        <p class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-fuchsia-500 inline-block"></span> 20 min — Interview preparation</p>
+        <p class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> 10 min — Tracking &amp; follow-up</p>
+      </div>
+    </div>
+
+    <div class="mt-auto p-3 rounded-lg bg-slate-50 border border-slate-100 text-[11px] text-slate-600">
+      Adjust this schedule to your circumstances — a full-time employee might run 60 minutes daily; someone job searching full-time may extend to 3–4 hours. Consistency matters more than exact timing.
+    </div>
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 23 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 24 — AI PROMPT LIBRARY ================= -->
+<section class="page" id="page-24">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER TEN</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">THE AI PROMPT LIBRARY</h1>
+    <div class="grid grid-cols-2 gap-2.5 text-[10px]">
+      <div class="promptbox"><p class="lbl mb-1">01 · RESUME OPTIMIZATION</p>Analyze this job description and my resume. List missing keywords and suggest 5 achievement bullets using only facts I provide.</div>
+      <div class="promptbox"><p class="lbl mb-1">02 · JOB DESCRIPTION ANALYSIS</p>Break this posting into required skills, preferred skills, core responsibilities, and repeated keywords.</div>
+      <div class="promptbox"><p class="lbl mb-1">03 · COVER LETTER WRITING</p>Write a 3-paragraph cover letter connecting my achievements: [list] to this job's top 3 priorities.</div>
+      <div class="promptbox"><p class="lbl mb-1">04 · LINKEDIN OPTIMIZATION</p>Rewrite my LinkedIn headline and About section to target [role] using these keywords: [list].</div>
+      <div class="promptbox"><p class="lbl mb-1">05 · RECRUITER OUTREACH</p>Draft a short, professional LinkedIn connection message to a recruiter at [company] about [role].</div>
+      <div class="promptbox"><p class="lbl mb-1">06 · INTERVIEW PREPARATION</p>Based on this job description, list the 10 most likely interview questions, grouped by category.</div>
+      <div class="promptbox"><p class="lbl mb-1">07 · STAR ANSWER IMPROVEMENT</p>Review my STAR answer for clarity, conciseness, and impact. Point out where the result could be more specific.</div>
+      <div class="promptbox"><p class="lbl mb-1">08 · MOCK INTERVIEW</p>Act as the interviewer for [role]. Ask one question at a time and give feedback after each of my answers.</div>
+    </div>
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 24 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 25 — QUALITY CONTROL CHECKLIST ================= -->
+<section class="page" id="page-25">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER TEN</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">JOB SEARCH QUALITY CONTROL CHECKLIST</h1>
+
+    <div class="grid grid-cols-3 gap-3">
+      <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+        <p class="text-xs font-bold text-blue-700 mb-1.5">Before Applying</p>
+        <div class="space-y-1">
+          <div class="check-item"><div class="box"></div>Job is a strong fit</div>
+          <div class="check-item"><div class="box"></div>Resume is customized</div>
+          <div class="check-item"><div class="box"></div>Keywords are relevant</div>
+          <div class="check-item"><div class="box"></div>Achievements are truthful</div>
+          <div class="check-item"><div class="box"></div>Cover letter is personalized</div>
+          <div class="check-item"><div class="box"></div>No AI-generated errors</div>
+          <div class="check-item"><div class="box"></div>Contact info correct</div>
+          <div class="check-item"><div class="box"></div>Application tracked</div>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-purple-50 border border-purple-100">
+        <p class="text-xs font-bold text-purple-700 mb-1.5">Before Interview</p>
+        <div class="space-y-1">
+          <div class="check-item"><div class="box"></div>Company researched</div>
+          <div class="check-item"><div class="box"></div>Job description reviewed</div>
+          <div class="check-item"><div class="box"></div>STAR stories prepared</div>
+          <div class="check-item"><div class="box"></div>Questions prepared</div>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-100">
+        <p class="text-xs font-bold text-cyan-700 mb-1.5">After Interview</p>
+        <div class="space-y-1">
+          <div class="check-item"><div class="box"></div>Thank-you sent</div>
+          <div class="check-item"><div class="box"></div>Follow-up date recorded</div>
+          <div class="check-item"><div class="box"></div>Notes updated</div>
+        </div>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 300 90" class="w-full max-w-xs mx-auto mt-4">
+      <rect x="80" y="10" width="140" height="75" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="115" y="2" width="70" height="16" rx="6" fill="#7c3aed"/>
+      <path d="M100 45 l15 15 l30 -30" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="100" y1="70" x2="200" y2="70" stroke="#e2e6f5" stroke-width="4"/>
+    </svg>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 25 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 26 — COMMON MISTAKES ================= -->
+<section class="page" id="page-26">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER TEN</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">COMMON AI JOB SEARCH MISTAKES</h1>
+
+    <div class="flex items-center gap-3 mb-3">
+      <svg viewBox="0 0 60 60" class="w-12 h-12"><polygon points="30,5 55,52 5,52" fill="url(#gGold)"/><text x="30" y="42" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">!</text></svg>
+      <p class="text-xs text-slate-600">Avoid these ten pitfalls that quietly reduce interview opportunities.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 text-[11px]">
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">1.</b> Sending identical applications everywhere</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">2.</b> Copying AI output without editing</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">3.</b> Keyword stuffing your resume</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">4.</b> Fabricating experience or metrics</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">5.</b> Using generic, one-size cover letters</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">6.</b> Ignoring networking entirely</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">7.</b> Applying without reading the job description</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">8.</b> Not tracking applications</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">9.</b> Failing to prepare for interviews</div>
+      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><b class="text-red-600">10.</b> Depending entirely on AI, without judgment</div>
+    </div>
+
+    <div class="mt-auto page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 26 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 27 — 30-DAY ACTION CHECKLIST ================= -->
+<section class="page" id="page-27">
+  <div class="page-pad">
+    <p class="mono text-xs text-blue-600 tracking-[0.3em] mb-1">CHAPTER TEN</p>
+    <h1 class="text-2xl font-black tracking-tight mb-4">YOUR 30-DAY ACTION CHECKLIST</h1>
+
+    <div class="grid grid-cols-2 gap-3 mb-3">
+      <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+        <div class="flex justify-between items-center mb-1"><p class="text-xs font-bold text-blue-700">WEEK 1 — Positioning + Resume</p><span class="text-[10px] text-blue-600">25%</span></div>
+        <div class="h-1.5 bg-blue-100 rounded-full mb-2"><div class="h-1.5 bg-blue-600 rounded-full w-1/4"></div></div>
+        <div class="check-item"><div class="box"></div>Command center &amp; ideal job profile complete</div>
+        <div class="check-item"><div class="box"></div>ATS-friendly resume finished</div>
+      </div>
+      <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-100">
+        <div class="flex justify-between items-center mb-1"><p class="text-xs font-bold text-cyan-700">WEEK 2 — Applications + LinkedIn</p><span class="text-[10px] text-cyan-600">50%</span></div>
+        <div class="h-1.5 bg-cyan-100 rounded-full mb-2"><div class="h-1.5 bg-cyan-600 rounded-full w-1/2"></div></div>
+        <div class="check-item"><div class="box"></div>LinkedIn fully optimized</div>
+        <div class="check-item"><div class="box"></div>10+ tailored applications sent</div>
+      </div>
+      <div class="p-3 rounded-xl bg-purple-50 border border-purple-100">
+        <div class="flex justify-between items-center mb-1"><p class="text-xs font-bold text-purple-700">WEEK 3 — Networking + Interviews</p><span class="text-[10px] text-purple-600">75%</span></div>
+        <div class="h-1.5 bg-purple-100 rounded-full mb-2"><div class="h-1.5 bg-purple-600 rounded-full w-3/4"></div></div>
+        <div class="check-item"><div class="box"></div>5+ recruiter conversations started</div>
+        <div class="check-item"><div class="box"></div>STAR story bank complete</div>
+      </div>
+      <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+        <div class="flex justify-between items-center mb-1"><p class="text-xs font-bold text-emerald-700">WEEK 4 — Optimization + Follow-Up</p><span class="text-[10px] text-emerald-600">100%</span></div>
+        <div class="h-1.5 bg-emerald-100 rounded-full mb-2"><div class="h-1.5 bg-emerald-600 rounded-full w-full"></div></div>
+        <div class="check-item"><div class="box"></div>All active applications followed up</div>
+        <div class="check-item"><div class="box"></div>System reviewed &amp; refined for month 2</div>
+      </div>
+    </div>
+
+    <div class="mt-auto p-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs">
+      You don't need to be perfect — you need to be consistent. Every application, message, and practice session compounds. Keep going.
+    </div>
+    <div class="page-footer"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 27 / 28</span></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 28 — FINAL PAGE ================= -->
+<section class="page dark" id="page-28">
+  <div class="absolute inset-0" style="background:radial-gradient(circle at 80% 20%, rgba(6,182,212,.4), transparent 45%), radial-gradient(circle at 15% 85%, rgba(217,70,239,.35), transparent 45%);"></div>
+  <div class="page-pad items-center text-center justify-between">
+    <p class="mono text-xs text-cyan-300 tracking-[0.3em] mt-2">CLOSING</p>
+
+    <svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto">
+      <polyline points="20,150 90,110 150,130 220,70 290,90 380,20" stroke="url(#gCyanPurple)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="380" cy="20" r="8" fill="url(#gGold)"/>
+      <g fill="#fff">
+        <circle cx="90" cy="110" r="4"/><circle cx="150" cy="130" r="4"/><circle cx="220" cy="70" r="4"/><circle cx="290" cy="90" r="4"/>
+      </g>
+      <path d="M370 30 L390 10 M390 30 L370 10" stroke="#fff" stroke-width="2" opacity="0.6"/>
+    </svg>
+
+    <div>
+      <h1 class="text-2xl md:text-3xl font-black leading-tight mb-4">YOUR NEXT INTERVIEW STARTS<br>WITH A <span class="grad-text">SMARTER SYSTEM.</span></h1>
+      <p class="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">Consistent, targeted effort combined with responsible AI usage can make your job search more organized, efficient, and confident. AI will not do the work for you — but it can help you work smarter, apply with more precision, and prepare more thoroughly than ever before.</p>
+    </div>
+
+    <div>
+      <p class="mono text-cyan-300 text-xs tracking-[0.4em] mb-2">AI JOB SEARCH SYSTEM</p>
+      <p class="text-lg font-extrabold">30 DAYS. SMARTER APPLICATIONS.<br>BETTER PREPARATION.</p>
+    </div>
+
+    <div class="w-full max-w-md p-3 rounded-lg glass text-[10.5px] text-slate-300 text-left">
+      <b class="text-white">Disclaimer:</b> AI-generated suggestions should always be reviewed, fact-checked, and personalized before use. Never misrepresent your qualifications or experience.
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-400 flex items-center justify-center font-black text-xs">SA</div>
+      <div class="text-left"><p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Author</p><p class="font-bold">SM Anik</p></div>
+    </div>
+
+    <div class="page-footer w-full"><span>AI JOB SEARCH SYSTEM • SM Anik</span><span>PAGE 28 / 28</span></div>
+  </div>
+</section>
+
+</main>
+
+<button id="backToTop" class="no-print" title="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const total = pages.length;
+  const pageCounter = document.getElementById('pageCounter');
+  const progressbar = document.getElementById('progressbar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const tocBtn = document.getElementById('tocBtn');
+  const tocPanel = document.getElementById('tocpanel');
+  const printBtn = document.getElementById('printBtn');
+  const backToTop = document.getElementById('backToTop');
+
+  let currentIndex = 0;
+
+  function updateCounter(){
+    pageCounter.textContent = 'PAGE ' + String(currentIndex+1).padStart(2,'0') + ' / ' + total;
+  }
+
+  function getCurrentIndex(){
+    const scrollPos = window.scrollY + window.innerHeight/2.5;
+    let idx = 0;
+    for(let i=0;i<pages.length;i++){
+      if(pages[i].offsetTop <= scrollPos) idx = i;
+    }
+    return idx;
+  }
+
+  function onScroll(){
+    currentIndex = getCurrentIndex();
+    updateCounter();
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop/scrollHeight)*100 : 0;
+    progressbar.style.width = pct + '%';
+    backToTop.style.display = scrollTop > 600 ? 'flex' : 'none';
+  }
+
+  function goToPage(idx){
+    idx = Math.max(0, Math.min(total-1, idx));
+    pages[idx].scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  prevBtn.addEventListener('click', ()=> goToPage(getCurrentIndex()-1));
+  nextBtn.addEventListener('click', ()=> goToPage(getCurrentIndex()+1));
+
+  tocBtn.addEventListener('click', ()=>{
+    tocPanel.style.display = tocPanel.style.display === 'block' ? 'none' : 'block';
+  });
+  document.querySelectorAll('#tocpanel a').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      tocPanel.style.display = 'none';
+    });
+  });
+
+  document.addEventListener('click', (e)=>{
+    if(!tocPanel.contains(e.target) && e.target !== tocBtn && !tocBtn.contains(e.target)){
+      tocPanel.style.display = 'none';
+    }
+  });
+
+  printBtn.addEventListener('click', ()=> window.print());
+  backToTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight'){ goToPage(getCurrentIndex()+1); }
+    if(e.key === 'ArrowLeft'){ goToPage(getCurrentIndex()-1); }
+  });
+
+  onScroll();
+  updateCounter();
+</script>
+</body>
+</html>
